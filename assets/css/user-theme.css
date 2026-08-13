@@ -1,0 +1,310 @@
+/*
+  StockSync - shared user-side building blocks.
+
+  These are the colours, cards, buttons and tables the user pages
+  already use, collected in one place so the newer pages (product
+  detail, receive, audit) look exactly like the existing ones.
+
+  Every class is prefixed with "ui-" so nothing here can clash with
+  the styles a page already has.
+*/
+
+:root{
+    --gold:#F5A623;
+    --gold-dark:#E0940F;
+    --gold-light:#FDF1DA;
+    --bg:#F7F8FA;
+    --card:#FFFFFF;
+    --border:#EAECEF;
+    --text-primary:#1A1D23;
+    --text-secondary:#6B7280;
+    --text-muted:#9CA3AF;
+    --green:#16A34A;
+    --red:#DC2626;
+    --radius:12px;
+}
+
+.ui-page{
+    padding:28px 32px 48px;
+    max-width:1240px;
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color:var(--text-primary);
+}
+
+.ui-page-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:24px;
+    flex-wrap:wrap;
+}
+.ui-page-head h1{ font-size:24px; font-weight:800; margin:0; }
+.ui-page-head p{ font-size:14px; color:var(--text-secondary); margin:4px 0 0; }
+
+/* ---------- Cards ---------- */
+.ui-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:20px;
+}
+
+/* ---------- Buttons ---------- */
+.ui-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:11px 18px;
+    border-radius:9px;
+    border:1px solid transparent;
+    font-size:14px;
+    font-weight:600;
+    font-family:inherit;
+    cursor:pointer;
+    text-decoration:none;
+    transition:background .15s, color .15s, border-color .15s;
+    white-space:nowrap;
+}
+.ui-btn:disabled,
+.ui-btn.is-disabled{
+    opacity:.55;
+    cursor:not-allowed;
+    pointer-events:none;
+}
+
+.ui-btn-primary{ background:var(--gold); color:#fff; }
+.ui-btn-primary:hover{ background:var(--gold-dark); }
+
+.ui-btn-secondary{ background:#fff; color:var(--text-primary); border-color:var(--border); }
+.ui-btn-secondary:hover{ background:var(--gold-light); color:var(--gold-dark); border-color:var(--gold); }
+
+.ui-btn-danger{ background:#fff; color:var(--red); border-color:#FECACA; }
+.ui-btn-danger:hover{ background:#FEE2E2; }
+
+.ui-btn-sm{ padding:7px 12px; font-size:13px; }
+.ui-btn-block{ width:100%; }
+
+/* ---------- Status pills ---------- */
+.ui-status{
+    display:inline-block;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+}
+.ui-status.instock,
+.ui-status.completed{ background:#DCFCE7; color:#15803D; }
+.ui-status.lowstock,
+.ui-status.pending{ background:#FEF3C7; color:#B45309; }
+.ui-status.outstock,
+.ui-status.cancelled{ background:#FEE2E2; color:#DC2626; }
+
+/* ---------- Tables ---------- */
+.ui-table-wrap{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow-x:auto;
+}
+.ui-table{ width:100%; border-collapse:collapse; font-size:14px; }
+.ui-table th{
+    background:var(--gold-light);
+    color:#374151;
+    text-align:left;
+    padding:14px 16px;
+    font-weight:600;
+    font-size:13px;
+    white-space:nowrap;
+}
+.ui-table td{
+    padding:14px 16px;
+    border-bottom:1px solid var(--border);
+    vertical-align:middle;
+}
+.ui-table tr:last-child td{ border-bottom:none; }
+.ui-table tbody tr:hover{ background:#FAFAFA; }
+.ui-empty{
+    text-align:center;
+    padding:40px 20px;
+    color:var(--text-muted);
+}
+
+/* ---------- Product image ---------- */
+.ui-thumb{
+    width:56px; height:56px;
+    border-radius:8px;
+    object-fit:cover;
+    background:var(--gold-light);
+    border:1px solid var(--border);
+    flex-shrink:0;
+}
+.ui-thumb-fallback{
+    width:56px; height:56px;
+    border-radius:8px;
+    background:var(--gold-light);
+    border:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gold-dark);
+    font-size:22px;
+    flex-shrink:0;
+}
+
+/* ---------- Product grid ---------- */
+.ui-product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+    gap:20px;
+}
+.ui-product-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:border-color .15s, box-shadow .15s;
+}
+.ui-product-card:hover{
+    border-color:var(--gold);
+    box-shadow:0 6px 18px rgba(0,0,0,.06);
+}
+.ui-product-media{
+    height:170px;
+    background:var(--gold-light);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+.ui-product-media img{ width:100%; height:100%; object-fit:cover; }
+.ui-product-media i{ font-size:44px; color:var(--gold-dark); opacity:.55; }
+.ui-product-body{ padding:16px; display:flex; flex-direction:column; gap:6px; flex:1; }
+.ui-product-cat{ font-size:11px; text-transform:uppercase; letter-spacing:.4px; color:var(--text-muted); font-weight:600; }
+.ui-product-name{ font-size:15px; font-weight:700; margin:0; }
+.ui-product-price{ font-size:17px; font-weight:800; color:var(--gold-dark); }
+.ui-product-actions{ display:flex; gap:8px; padding:0 16px 16px; }
+.ui-product-actions .ui-btn{ flex:1; }
+
+/* ---------- Quantity stepper ---------- */
+.ui-qty{
+    display:inline-flex;
+    align-items:center;
+    border:1px solid var(--border);
+    border-radius:8px;
+    overflow:hidden;
+    background:#fff;
+}
+.ui-qty button{
+    width:32px; height:34px;
+    border:none;
+    background:#fff;
+    cursor:pointer;
+    font-size:16px;
+    color:var(--text-secondary);
+}
+.ui-qty button:hover{ background:var(--gold-light); color:var(--gold-dark); }
+.ui-qty input{
+    width:48px; height:34px;
+    border:none;
+    border-left:1px solid var(--border);
+    border-right:1px solid var(--border);
+    text-align:center;
+    font-size:14px;
+    font-family:inherit;
+    outline:none;
+    -moz-appearance:textfield;
+}
+.ui-qty input::-webkit-outer-spin-button,
+.ui-qty input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+
+/* ---------- Forms ---------- */
+.ui-field{ margin-bottom:16px; }
+.ui-field label{
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:6px;
+    color:var(--text-primary);
+}
+.ui-field input,
+.ui-field select,
+.ui-field textarea{
+    width:100%;
+    padding:11px 13px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    font-size:14px;
+    font-family:inherit;
+    color:var(--text-primary);
+    background:#fff;
+    outline:none;
+}
+.ui-field textarea{ resize:vertical; min-height:84px; }
+.ui-field input:focus,
+.ui-field select:focus,
+.ui-field textarea:focus{
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(245,166,35,.15);
+}
+.ui-field-error{
+    color:var(--red);
+    font-size:12px;
+    margin-top:5px;
+    display:none;
+}
+
+/* ---------- Summary rows ---------- */
+.ui-summary-row{
+    display:flex;
+    justify-content:space-between;
+    padding:9px 0;
+    font-size:14px;
+    color:var(--text-secondary);
+}
+.ui-summary-row.total{
+    border-top:1px solid var(--border);
+    margin-top:8px;
+    padding-top:14px;
+    font-size:17px;
+    font-weight:800;
+    color:var(--text-primary);
+}
+
+/* ---------- Toast ---------- */
+.ui-toast{
+    position:fixed;
+    bottom:24px;
+    right:24px;
+    background:#111827;
+    color:#fff;
+    padding:14px 20px;
+    border-radius:10px;
+    font-size:14px;
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(8px);
+    transition:opacity .2s, transform .2s;
+    z-index:3000;
+    max-width:340px;
+}
+.ui-toast.show{ opacity:1; transform:translateY(0); }
+.ui-toast.error{ background:var(--red); }
+
+/* ---------- Empty state ---------- */
+.ui-empty-state{
+    text-align:center;
+    padding:60px 20px;
+    color:var(--text-secondary);
+}
+.ui-empty-state i{ font-size:52px; color:var(--gold); opacity:.5; display:block; margin-bottom:14px; }
+.ui-empty-state h3{ font-size:18px; margin:0 0 6px; color:var(--text-primary); }
+.ui-empty-state p{ font-size:14px; margin:0 0 20px; }
+
+@media(max-width:768px){
+    .ui-page{ padding:20px 16px 40px; }
+    .ui-page-head h1{ font-size:20px; }
+}

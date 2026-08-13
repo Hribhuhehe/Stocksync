@@ -1,0 +1,20 @@
+{
+    // Opens the StockSync admin login in Chrome via the XAMPP server.
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Open StockSync (admin login)",
+            "url": "http://localhost/stocksync/admin side/admin-login.php",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Open StockSync (user login)",
+            "url": "http://localhost/stocksync/user side/userlogin.php",
+            "webRoot": "${workspaceFolder}"
+        }
+    ]
+}
